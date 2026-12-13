@@ -1,3 +1,5 @@
 {
-    "graphs": ".src/ophelia/main.py:agent"
+    "graphs": {
+        "agent": "src/ophelia/main.py:agent"
+    }
 }
