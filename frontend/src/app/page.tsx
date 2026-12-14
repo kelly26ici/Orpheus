@@ -1,23 +1,9 @@
-"use client";
+import DemoPageClient from "./demo-page-client";
 
-import { Thread } from "@/components/thread";
-import { StreamProvider } from "@/providers/Stream";
-import { ThreadProvider } from "@/providers/Thread";
-import { ArtifactProvider } from "@/components/thread/artifact";
-import { Toaster } from "@/components/ui/sonner";
-import React from "react";
+// The chat providers read query parameters through nuqs. Rendering this route
+// dynamically avoids shipping only the static Suspense fallback as the page.
+export const dynamic = "force-dynamic";
 
-export default function DemoPage(): React.ReactNode {
-  return (
-    <React.Suspense fallback={<div>Loading (layout)...</div>}>
-      <Toaster />
-      <ThreadProvider>
-        <StreamProvider>
-          <ArtifactProvider>
-            <Thread />
-          </ArtifactProvider>
-        </StreamProvider>
-      </ThreadProvider>
-    </React.Suspense>
-  );
+export default function Page() {
+  return <DemoPageClient />;
 }
